@@ -1,0 +1,116 @@
+{
+  "groups": [
+    {
+      "id": "backend",
+      "title": "Backend",
+      "summary": "Service design, API contracts, and domain logic in the two stacks I ship with.",
+      "primary": true,
+      "items": [
+        "Laravel",
+        "Node.js (Express.js)",
+        "PHP",
+        "RESTful API design",
+        "OOP & MVC",
+        "Sanctum authentication",
+        "Spatie RBAC",
+        "Livewire",
+        "Laravel Jetstream",
+        "Queue workers & background jobs"
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "summary": "Schema design first; query plans, indexes, and caching where they earn their place.",
+      "items": [
+        "MySQL — schema design, relationships, indexing, query optimization",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis — caching, queues, rate limiting",
+        "Eloquent & query-builder performance",
+        "Data migrations & backfills"
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "summary": "Boundaries, layering, and the operational systems around the application.",
+      "items": [
+        "Clean Architecture",
+        "3-tier architecture",
+        "Modular architecture",
+        "Scalable system design",
+        "Caching strategies",
+        "Queue workers & scheduled jobs",
+        "Database optimization & indexing",
+        "Idempotency & transaction design"
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "summary": "Enough of the client to own an integration end to end — not a specialist claim.",
+      "items": [
+        "React",
+        "Tailwind CSS",
+        "Livewire",
+        "Jetstream",
+        "JavaScript (ES2020+)",
+        "HTML & semantic markup",
+        "Blade templates"
+      ]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps & Delivery",
+      "summary": "Getting it to a server and keeping it there, with a rollback path.",
+      "items": [
+        "Docker",
+        "DigitalOcean VPS",
+        "cPanel",
+        "Git & GitHub workflows",
+        "Nginx & PHP-FPM configuration",
+        "Environment & release management"
+      ]
+    },
+    {
+      "id": "integrations",
+      "title": "Integrations",
+      "summary": "Third-party services treated as unreliable by default.",
+      "items": [
+        "Firebase Cloud Messaging",
+        "Pusher (realtime events)",
+        "Cloudinary (file uploads & transforms)",
+        "Payment and notification webhooks",
+        "Email & SMS providers"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI-Assisted Engineering",
+      "summary": "Agents used deliberately: scoped tasks, reviewed diffs, tests as the safety net.",
+      "primary": true,
+      "items": [
+        "AI agents — Claude Code, Gemini, ChatGPT",
+        "Prompt engineering for code tasks",
+        "AI-assisted debugging",
+        "AI-assisted code review",
+        "Refactoring with guarded diffs",
+        "Test-first validation of generated code"
+      ]
+    },
+    {
+      "id": "practices",
+      "title": "Practices",
+      "summary": "How the work is run, not just written.",
+      "items": [
+        "Agile / Scrum delivery",
+        "Clean code & code review",
+        "Root-cause debugging",
+        "Requirements analysis",
+        "Technical documentation",
+        "Git-based collaboration"
+      ]
+    }
+  ]
+}

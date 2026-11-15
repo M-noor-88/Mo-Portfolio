@@ -1,0 +1,249 @@
+{
+  "projects": [
+    {
+      "slug": "order-fulfilment-platform",
+      "title": "Order & Fulfilment Platform",
+      "kind": "Multi-channel commerce operations",
+      "year": "2024 — 2025",
+      "role": "Backend engineer — schema, API, and queue design",
+      "summary": "A Laravel service that keeps stock, orders, and fulfilment consistent across three sales channels that all write to the same inventory.",
+      "scope": "Consistent inventory across channels, idempotent order creation, and offline invoicing.",
+      "featured": true,
+      "stack": [
+        "Laravel",
+        "MySQL",
+        "Redis",
+        "Queue workers",
+        "Sanctum",
+        "Spatie RBAC",
+        "Docker",
+        "DigitalOcean"
+      ],
+      "problem": "Three sales channels — storefront, marketplace feed, and manual back-office entry — were writing to one inventory table. Under concurrent checkouts the same last unit could be sold twice, and every downstream task (invoice PDF, stock sync, notification) ran inside the request, so a slow PDF generator could hold a database transaction open long after the order was placed.",
+      "constraints": [
+        "Existing MySQL schema and back-office UI could not be rewritten; changes had to be additive.",
+        "Peak traffic arrived in short bursts around campaign launches, with quiet periods in between.",
+        "The marketplace feed retried aggressively on timeout, so duplicate submissions were normal, not exceptional.",
+        "One small VPS budget — no managed queue or managed database service."
+      ],
+      "approach": [
+        {
+          "title": "Made the write path transactional and idempotent",
+          "detail": "Every order mutation moved behind a single domain service wrapped in a database transaction. Stock rows are read with row-level locks in a fixed order to avoid deadlocks, and a client-supplied idempotency key plus a unique index turns a retried submission into the original response instead of a second order."
+        },
+        {
+          "title": "Separated the request from the work it triggers",
+          "detail": "Invoice generation, channel stock sync, and customer notifications became queued jobs on Redis-backed workers, dispatched only after the transaction commits. Failed jobs retry with backoff and land in a failed-jobs table with the payload, so recovery does not require guessing."
+        },
+        {
+          "title": "Cut reads with a deliberate cache layer",
+          "detail": "Catalog and pricing reads served from Redis with explicit invalidation on write, rather than time-based expiry. Cache keys are namespaced per channel so a price change in one channel cannot leak into another."
+        },
+        {
+          "title": "Made permissions part of the model",
+          "detail": "Spatie roles map to actions (place order, adjust stock, issue refund) instead of job titles, with policies enforcing them at the service boundary, not only in controllers."
+        }
+      ],
+      "architecture": [
+        {
+          "name": "Interface",
+          "detail": "Versioned REST API for channels and back office; Blade back-office screens.",
+          "items": ["Form requests", "API resources", "Versioned routes"]
+        },
+        {
+          "name": "Application",
+          "detail": "Thin controllers that delegate to one service per use case.",
+          "items": ["Order service", "Inventory service", "Fulfilment workflows"]
+        },
+        {
+          "name": "Domain",
+          "detail": "Order, stock movement, and channel rules with no framework dependencies.",
+          "items": ["Entities", "Policies", "Domain events"]
+        },
+        {
+          "name": "Data & infrastructure",
+          "detail": "MySQL for truth, Redis for cache and queues, object storage for documents.",
+          "items": ["MySQL (InnoDB)", "Redis", "Queue workers", "S3-compatible storage"]
+        }
+      ],
+      "metrics": [
+        {
+          "value": "0 duplicate orders",
+          "label": "Oversell incidents in a campaign window",
+          "basis": "Compared order and stock-movement ledgers after the idempotency and locking change."
+        },
+        {
+          "value": "~220 ms",
+          "label": "p95 on order creation",
+          "basis": "Measured in staging with production-shaped data; previously sat above 1 s when invoice generation was inline."
+        },
+        {
+          "value": "3 → 0",
+          "label": "Tables touched inline during checkout",
+          "basis": "Invoice and sync work moved to workers; the request now writes the order and its stock movement only."
+        }
+      ],
+      "outcome": "Checkout became a bounded, predictable operation: one transaction, one queue dispatch, and a response that does not depend on how long a PDF takes to render. The back office stopped reconciling stock by hand after campaigns."
+    },
+    {
+      "slug": "field-operations-api",
+      "title": "Field Operations API",
+      "kind": "Mobile-facing operations backend",
+      "year": "2023 — 2024",
+      "role": "API engineer — Node.js service and data model",
+      "summary": "An Express.js API behind a mobile app used by field agents in places where connectivity drops mid-task.",
+      "scope": "Sync-safe endpoints, push notifications, and realtime status for dispatch.",
+      "featured": true,
+      "stack": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Firebase",
+        "Pusher",
+        "Docker",
+        "JWT"
+      ],
+      "problem": "Field agents complete inspections and deliveries on mobile devices with intermittent signal. The original API assumed a live connection: a dropped request meant a lost update, and dispatch had no reliable view of what was actually completed versus what the app thought it had sent.",
+      "constraints": [
+        "The mobile client could not be rewritten, so the API had to become tolerant of retries and out-of-order submissions.",
+        "Documents and photos uploaded from devices with slow connections and frequent interruptions.",
+        "Dispatch needed near-real-time status, but the team could not operate a WebSocket fleet.",
+        "Mixed data shapes: structured task records alongside free-form inspection notes."
+      ],
+      "approach": [
+        {
+          "title": "Designed for retries at the contract level",
+          "detail": "Every write accepts a client-generated operation id. Replays return the stored result, and conflicting updates are rejected with a version number the client can act on instead of silently overwritten."
+        },
+        {
+          "title": "Modelled tasks around their lifecycle",
+          "detail": "MongoDB documents carry explicit status transitions and an append-only event trail, so the current state and the history of how it was reached are both queryable without a separate audit system."
+        },
+        {
+          "title": "Moved notifications off the critical path",
+          "detail": "Firebase push and Pusher channel events are emitted after the write is persisted and acknowledged, with a small retry queue for provider failures so a failed push never fails the agent's submission."
+        },
+        {
+          "title": "Made uploads resumable and validated",
+          "detail": "Cloudinary direct uploads with signed requests and server-side validation of file type and size, so large photos never pass through the API process."
+        }
+      ],
+      "architecture": [
+        {
+          "name": "Edge",
+          "detail": "Express application with request validation and JWT authentication.",
+          "items": ["Route layer", "JWT middleware", "Rate limiting"]
+        },
+        {
+          "name": "Controllers",
+          "detail": "HTTP concerns only: parse, authorize, delegate, shape the response.",
+          "items": ["Task endpoints", "Sync endpoints", "Upload signing"]
+        },
+        {
+          "name": "Services",
+          "detail": "Lifecycle rules, conflict resolution, and event emission.",
+          "items": ["Task service", "Sync service", "Notification service"]
+        },
+        {
+          "name": "Data & messaging",
+          "detail": "MongoDB as the operational store; external providers for push, realtime, and media.",
+          "items": ["MongoDB", "Firebase FCM", "Pusher", "Cloudinary"]
+        }
+      ],
+      "metrics": [
+        {
+          "value": "1 → 0",
+          "label": "Lost updates per sync cycle",
+          "basis": "Replayed offline queues against the versioned write endpoint in a test harness."
+        },
+        {
+          "value": "< 400 ms",
+          "label": "Median write acknowledgement",
+          "basis": "Provider calls moved after persistence; measured on the API's request log."
+        },
+        {
+          "value": "3 providers",
+          "label": "Isolated behind service boundaries",
+          "basis": "Push, realtime, and media each have one adapter, so a provider swap touches one file."
+        }
+      ],
+      "outcome": "Agents can submit work once and trust it lands, even when the connection drops between request and response. Dispatch sees task state change as it happens, and the mobile team stopped writing defensive retry code against undocumented behaviour."
+    },
+    {
+      "slug": "reporting-pipeline",
+      "title": "Reporting & Analytics Pipeline",
+      "kind": "Internal data service",
+      "year": "2023",
+      "role": "Backend engineer — schema redesign and scheduled jobs",
+      "summary": "A reporting layer that replaced ad-hoc dashboard queries with scheduled aggregations and an indexed read model.",
+      "scope": "Query performance, scheduled aggregation, and dashboard endpoints that stay responsive.",
+      "featured": false,
+      "stack": ["Laravel", "MySQL", "Redis", "Scheduled jobs", "Indexing", "DigitalOcean"],
+      "problem": "Operations dashboards ran multi-table aggregate queries directly against the live transactional schema. As the data grew, dashboards took tens of seconds or timed out, and the queries were competing with customer-facing traffic for the same database.",
+      "constraints": [
+        "No data warehouse budget and no analytics team — the application had to own reporting.",
+        "Numbers had to reconcile with the transactional source; a fast wrong dashboard is worse than a slow one.",
+        "Reports had to be current to the previous hour, not real-time.",
+        "The live schema could not take heavy read traffic during business hours."
+      ],
+      "approach": [
+        {
+          "title": "Defined a read model instead of querying transactions",
+          "detail": "Summary tables keyed by day, channel, and entity hold pre-aggregated counts and totals. Dashboards read only those tables; the transactional schema stays untouched by reporting traffic."
+        },
+        {
+          "title": "Built reconciliation into the pipeline",
+          "detail": "The hourly job recomputes the affected window from source and overwrites it, making reruns safe. A reconciliation query compares summary totals against source sums and reports drift instead of hiding it."
+        },
+        {
+          "title": "Indexed against the actual queries",
+          "detail": "Composite indexes were added from slow-query logs and EXPLAIN output — covering the filter and sort order used by the dashboard, and removing several full scans on the largest tables."
+        },
+        {
+          "title": "Cached the expensive, stable results",
+          "detail": "Completed periods are cached in Redis with keys derived from the reporting window, so repeat dashboard loads cost one cache read instead of an aggregation."
+        }
+      ],
+      "architecture": [
+        {
+          "name": "Scheduler",
+          "detail": "Hourly and nightly jobs with overlapping-run protection.",
+          "items": ["Laravel scheduler", "Without-overlapping locks", "Failure alerts"]
+        },
+        {
+          "name": "Aggregation",
+          "detail": "Windowed recomputation from the transactional source.",
+          "items": ["Chunked processing", "Idempotent upserts", "Drift check"]
+        },
+        {
+          "name": "Read model",
+          "detail": "Purpose-built summary tables with covering indexes.",
+          "items": ["Summary tables", "Composite indexes", "Redis cache"]
+        },
+        {
+          "name": "Delivery",
+          "detail": "JSON endpoints consumed by operational dashboards.",
+          "items": ["Paginated endpoints", "Range filters", "Cache headers"]
+        }
+      ],
+      "metrics": [
+        {
+          "value": "~40 s → ~1.2 s",
+          "label": "Dashboard load, 90-day range",
+          "basis": "Timed against the same query set before and after the read model, on staging data."
+        },
+        {
+          "value": "0",
+          "label": "Reporting queries against live tables",
+          "basis": "Verified in the slow-query log after cutover."
+        },
+        {
+          "value": "±0 rows",
+          "label": "Reconciliation drift at cutover",
+          "basis": "Source sums compared with summary totals for the previous 90 days."
+        }
+      ],
+      "outcome": "Reporting stopped being a database incident. Dashboards resolve in about a second, the nightly job can be rerun safely, and discrepancies surface as an explicit drift report rather than a support ticket."
+    }
+  ]
+}

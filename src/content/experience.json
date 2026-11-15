@@ -1,0 +1,55 @@
+{
+  "process": [
+    {
+      "title": "Analyse",
+      "detail": "Read the requirement as a business outcome, then turn it into data relationships, API contracts, and failure behaviour."
+    },
+    {
+      "title": "Design",
+      "detail": "Draw the boundaries before writing code: modules, tables, transactions, and what runs inside the request versus on a queue."
+    },
+    {
+      "title": "Build",
+      "detail": "Implement in small, reviewable increments. Thin controllers, explicit services, tests where the logic is expensive to get wrong."
+    },
+    {
+      "title": "Operate",
+      "detail": "Deploy, watch, and diagnose. Root-cause defects rather than patching symptoms, then document what changed and why."
+    }
+  ],
+  "roles": [
+    {
+      "role": "Backend Engineer",
+      "organization": "Software product team",
+      "period": "2023 — Present",
+      "location": "Cairo, Egypt · Hybrid",
+      "summary": "Part of the team that takes products from requirements analysis through deployment and production release, owning backend features across Laravel and Node.js services.",
+      "bullets": [
+        "Analyzed business requirements and translated them into scalable, maintainable technical solutions — schema, API contract, and module boundaries before implementation.",
+        "Developed and delivered software products end to end: scoping, implementation, testing, deployment, and post-release maintenance.",
+        "Used AI agents and modern AI-assisted tooling to accelerate implementation, with code quality protected by continuous review and validation rather than trust in the output.",
+        "Prioritized core business functionality, system stability, and software quality to keep delivery fast without accumulating rework.",
+        "Investigated, diagnosed, and resolved software defects through root-cause analysis and systematic debugging instead of patching symptoms.",
+        "Collaborated with cross-functional teams to design and improve systems across multiple concurrent projects.",
+        "Contributed to system enhancements, feature development, testing, deployment, and post-release maintenance activities.",
+        "Applied engineering best practices: clean code, modular architecture, version control discipline, and documentation that outlives the sprint."
+      ],
+      "focus": ["Laravel & Node.js services", "RESTful API design", "MySQL performance", "Queue-based workflows"]
+    },
+    {
+      "role": "Software Engineer",
+      "organization": "Product & client projects",
+      "period": "2022 — 2023",
+      "location": "Cairo, Egypt",
+      "summary": "Built and maintained business applications on the Laravel stack, working directly from requirements through deployment on managed VPS infrastructure.",
+      "bullets": [
+        "Implemented CRUD-heavy business modules with role-based access control and audit-friendly data models.",
+        "Built authentication and authorization flows with Sanctum and Spatie permissions across multiple user roles.",
+        "Deployed and configured applications on DigitalOcean VPS and cPanel-hosted environments.",
+        "Worked with designers and stakeholders to turn loosely specified features into testable requirements.",
+        "Maintained legacy modules: bug triage, dependency upgrades, and targeted refactors with regression checks."
+      ],
+      "focus": ["Laravel", "MySQL schema design", "Authentication & RBAC", "Deployment"]
+    }
+  ]
+}

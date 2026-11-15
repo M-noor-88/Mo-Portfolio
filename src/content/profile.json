@@ -1,0 +1,95 @@
+{
+  "name": "Mohammed Takaleh",
+  "initials": "MT",
+  "role": "Software Engineer",
+  "discipline": "Laravel · Node.js · API architecture",
+  "intro": "I design and ship backend systems that stay correct when the data, the queues, and the traffic stop being polite.",
+  "summary": "Backend engineer with a strong grasp of advanced backend concepts, scalable architecture, and high-performance application design. Proficient in Laravel, RESTful APIs, and MySQL, with working depth in Node.js (Express.js) and MongoDB. Comfortable adapting to any backend framework a project needs. Experienced in 3-tier architecture, MVC, authentication, DevOps deployment, and system optimization. I care about clean, maintainable code and measurable business value, delivered in Agile/Scrum teams.",
+  "location": "Damascus, Syria · Remote-friendly",
+  "availability": "Open to Full-Stack engineering roles",
+  "experienceLabel": "1+ years shipping production software",
+  "email": "mtakaleh@gmail.com",
+  "phone": "+963 957937866",
+  "resumeUrl": "",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/your-profile",
+      "handle": "/in/your-profile"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/your-username",
+      "handle": "@your-username"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:youssef.haddad@example.com",
+      "handle": "youssef.haddad@example.com"
+    }
+  ],
+  "suitedFor": [
+    {
+      "title": "Backend Engineer",
+      "detail": "Laravel or Node.js services, domain modelling, API contracts, and the database work underneath them."
+    },
+    {
+      "title": "API & Integrations Engineer",
+      "detail": "RESTful design, authentication and authorization, third-party integrations, webhooks, and background jobs."
+    },
+    {
+      "title": "Product-minded Developer",
+      "detail": "Requirements analysis, delivery in small increments, and post-release ownership of what was shipped."
+    }
+  ],
+  "principles": [
+    {
+      "title": "Correct before clever",
+      "detail": "Transactions, constraints, and idempotency come before micro-optimizations. The database is part of the design, not a detail."
+    },
+    {
+      "title": "Architecture you can point at",
+      "detail": "Three-tier boundaries, explicit module ownership, and thin controllers. If a boundary is unclear on a diagram, it is unclear in the code."
+    },
+    {
+      "title": "Measure, then optimize",
+      "detail": "Indexes, caching, and queue workers are applied against a slow query or a real bottleneck — never as decoration."
+    },
+    {
+      "title": "AI as leverage, not authorship",
+      "detail": "Agents speed up implementation and review. Every generated change is read, tested, and owned before it reaches production."
+    }
+  ],
+  "trace": {
+    "method": "POST",
+    "endpoint": "/api/v1/orders",
+    "note": "The request path I design for: authenticated early, validated once, written transactionally, and expensive work pushed off the request.",
+    "steps": [
+      {
+        "label": "Route",
+        "detail": "Versioned REST route, form request validation",
+        "timing": "2 ms"
+      },
+      {
+        "label": "Auth",
+        "detail": "Sanctum token → policies → RBAC ability check",
+        "timing": "6 ms"
+      },
+      {
+        "label": "Service",
+        "detail": "Domain service, idempotency key, transaction boundary",
+        "timing": "14 ms"
+      },
+      {
+        "label": "Data",
+        "detail": "MySQL write with row locks, Redis invalidation",
+        "timing": "38 ms"
+      },
+      {
+        "label": "Queue",
+        "detail": "Invoice, stock sync, notifications dispatched",
+        "timing": "async"
+      }
+    ]
+  }
+}
