@@ -18,6 +18,7 @@ export function Projects() {
           <li key={project.slug}>
             <Link
               href={`/work/${project.slug}`}
+              prefetch={true}
               className="group grid gap-7 border-b border-line py-8 transition-colors hover:bg-surface/40 sm:px-3 lg:grid-cols-[1fr_16rem] lg:gap-12 lg:py-10"
             >
               <div>
