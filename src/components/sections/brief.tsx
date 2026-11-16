@@ -8,7 +8,7 @@ export function Brief() {
     <Section id="brief">
       <SectionHeading
         title="Where I fit, and how I work"
-        description="A backend engineer's job is mostly decisions made before the first line of code — about boundaries, data, and what happens when something fails."
+        description="A Software engineer's job is mostly decisions made before the first line of code — about boundaries, data, and what happens when something fails."
       />
 
       <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">

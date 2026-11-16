@@ -8,6 +8,7 @@ import { getProfile } from "@/lib/content";
 const navItems = [
   { href: "/#brief", label: "Brief" },
   { href: "/#experience", label: "Experience" },
+  { href: "/#education", label: "Education" },
   { href: "/#projects", label: "Projects" },
   { href: "/#skills", label: "Skills" },
 ];

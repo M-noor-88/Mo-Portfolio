@@ -6,6 +6,7 @@ import { getProfile } from "@/lib/content";
 const navItems = [
   { href: "/#brief", label: "Brief" },
   { href: "/#experience", label: "Experience" },
+  { href: "/#education", label: "Education" },
   { href: "/#projects", label: "Projects" },
   { href: "/#skills", label: "Skills" },
   { href: "/#contact", label: "Contact" },
@@ -73,7 +74,7 @@ export async function SiteFooter() {
             © {year} {profile.name}
           </p>
           <p className="data text-muted-foreground">
-            Next.js · TypeScript · Content in src/content
+            Next.js · TypeScript 
           </p>
         </div>
       </Container>

@@ -69,6 +69,20 @@ export type ExperienceData = {
   roles: ExperienceRole[];
 };
 
+export type EducationEntry = {
+  degree: string;
+  institution: string;
+  period: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+  focus: string[];
+};
+
+export type EducationData = {
+  entries: EducationEntry[];
+};
+
 export type ProjectMetric = {
   value: string;
   label: string;

@@ -2,9 +2,9 @@
   "name": "Mohammed Takaleh",
   "initials": "MT",
   "role": "Software Engineer",
-  "discipline": "Laravel · Node.js · API architecture",
-  "intro": "I design and ship backend systems that stay correct when the data, the queues, and the traffic stop being polite.",
-  "summary": "Backend engineer with a strong grasp of advanced backend concepts, scalable architecture, and high-performance application design. Proficient in Laravel, RESTful APIs, and MySQL, with working depth in Node.js (Express.js) and MongoDB. Comfortable adapting to any backend framework a project needs. Experienced in 3-tier architecture, MVC, authentication, DevOps deployment, and system optimization. I care about clean, maintainable code and measurable business value, delivered in Agile/Scrum teams.",
+  "discipline": "Laravel · Node.js · API architecture · Frontend ",
+  "intro": "Results-driven software Engineer with an excellent understanding of advanced backend engineering concepts, scalable architecture, and high-performance application design.",
+  "summary": "Full-Stack engineer with a strong grasp of advanced backend concepts, scalable architecture, and high-performance application design. Proficient in Laravel, RESTful APIs, and MySQL, with working depth in Node.js (Express.js) and MongoDB. Comfortable adapting to any backend framework a project needs. Experienced in 3-tier architecture, MVC, authentication, DevOps deployment, and system optimization. I care about clean, maintainable code and measurable business value, delivered in Agile/Scrum teams.",
   "location": "Damascus, Syria · Remote-friendly",
   "availability": "Open to Full-Stack engineering roles",
   "experienceLabel": "1+ years shipping production software",
@@ -14,18 +14,18 @@
   "links": [
     {
       "label": "LinkedIn",
-      "href": "https://www.linkedin.com/in/your-profile",
-      "handle": "/in/your-profile"
+      "href": "https://www.linkedin.com/in/mohammed-noor-takaleh",
+      "handle": "/in/mohammed-noor-takaleh"
     },
     {
       "label": "GitHub",
-      "href": "https://github.com/your-username",
-      "handle": "@your-username"
+      "href": "https://github.com/M-noor-88",
+      "handle": "@M-noor-88"
     },
     {
       "label": "Email",
-      "href": "mailto:youssef.haddad@example.com",
-      "handle": "youssef.haddad@example.com"
+      "href": "mailto:mtakaleh@gmail.com",
+      "handle": "mtakaleh@gmail.com"
     }
   ],
   "suitedFor": [
@@ -34,8 +34,8 @@
       "detail": "Laravel or Node.js services, domain modelling, API contracts, and the database work underneath them."
     },
     {
-      "title": "API & Integrations Engineer",
-      "detail": "RESTful design, authentication and authorization, third-party integrations, webhooks, and background jobs."
+      "title": "Full-Stack Software Engineer",
+      "detail": "End-to-end web application development, from responsive frontend interfaces and reusable components to scalable backend architecture, RESTful APIs, database design, authentication, and Flutter mobile apps ."
     },
     {
       "title": "Product-minded Developer",
