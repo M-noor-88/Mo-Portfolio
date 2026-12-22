@@ -46,3 +46,6 @@ src/
 
 Colours are defined once, in `src/app/globals.css`. The orange comes from the
 portrait backdrop and is used for fills; text uses the darker `--accent-ink`.
+
+
+Added CV
