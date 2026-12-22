@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">ManPower architecture</title><desc id="d">Web app, client portal and two mobile apps call Laravel routes. Requests pass access control, reach the domain engines, and are written to MySQL with audit and ledger entries. Queued work runs after commit.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6780"/></marker></defs>
+<rect x="1" y="1" width="1198" height="848" rx="16" fill="#FFFFFF" stroke="#C9D1E0"/>
+<text x="30" y="82" font-size="14" fill="#8A6538" font-weight="600" text-anchor="start">Clients</text>
+<text x="30" y="267" font-size="14" fill="#8A6538" font-weight="600" text-anchor="start">Routes</text>
+<text x="30" y="407" font-size="14" fill="#8A6538" font-weight="600" text-anchor="start">Access</text>
+<text x="30" y="557" font-size="14" fill="#8A6538" font-weight="600" text-anchor="start">Domain</text>
+<text x="30" y="772" font-size="14" fill="#8A6538" font-weight="600" text-anchor="start">Data + jobs</text>
+<rect x="130" y="182" width="1050" height="498" rx="14" fill="none" stroke="#C1996D" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="150" y="207" font-size="14" fill="#8A6538" font-weight="600" text-anchor="start">Laravel 12</text>
+<rect x="150" y="40" width="315" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="307.5" y="74.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">Web app</text>
+<text x="307.5" y="96.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">React 19 + Inertia</text>
+<rect x="485" y="40" width="315" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="642.5" y="74.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">Client portal</text>
+<text x="642.5" y="96.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">React 19 + Inertia</text>
+<rect x="820" y="40" width="165" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="902.5" y="74.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">Supervisor app</text>
+<text x="902.5" y="96.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Flutter</text>
+<rect x="1005" y="40" width="155" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="1082.5" y="74.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">Worker app</text>
+<text x="1082.5" y="96.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Flutter</text>
+<rect x="150" y="225" width="203" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="251.5" y="259.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">web.php</text>
+<text x="251.5" y="281.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Page renders</text>
+<rect x="373" y="225" width="204" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="475.0" y="259.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">api.php</text>
+<text x="475.0" y="281.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Forms + data</text>
+<rect x="597" y="225" width="203" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="698.5" y="259.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">portal.php</text>
+<text x="698.5" y="281.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Page renders</text>
+<rect x="820" y="225" width="340" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="990.0" y="259.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">/api/v1</text>
+<text x="990.0" y="281.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Mobile · Sanctum tokens</text>
+<path d="M251 116V222" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M419 116V222" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M531 116V222" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M698 116V222" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M902 116V222" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1082 116V222" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="150" y="365" width="1010" height="76" rx="10" fill="#1C3260" stroke="#1C3260" stroke-width="1.5"/>
+<text x="655.0" y="399.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">Access control</text>
+<text x="655.0" y="421.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">Role permissions · audience guard · client row scope</text>
+<path d="M251 301V362" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M475 301V362" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M698 301V362" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M990 301V362" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="150" y="505" width="500" height="155" rx="10" fill="#F8F0E6" stroke="#C1996D" stroke-width="1.5"/>
+<text x="400.0" y="588.5" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle"></text>
+<text x="400" y="540" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">Domain engines</text>
+<text x="400" y="563" font-size="14" fill="#5F4A2E" font-weight="400" text-anchor="middle">app/Support/*</text>
+<rect x="170" y="580" width="150" height="29" rx="6" fill="#FFFFFF" stroke="#C1996D"/>
+<text x="245" y="599.5" font-size="14" fill="#1C3260" font-weight="400" text-anchor="middle">Payroll</text>
+<rect x="325" y="580" width="150" height="29" rx="6" fill="#FFFFFF" stroke="#C1996D"/>
+<text x="400" y="599.5" font-size="14" fill="#1C3260" font-weight="400" text-anchor="middle">Billing</text>
+<rect x="480" y="580" width="150" height="29" rx="6" fill="#FFFFFF" stroke="#C1996D"/>
+<text x="555" y="599.5" font-size="14" fill="#1C3260" font-weight="400" text-anchor="middle">Lifecycle</text>
+<rect x="170" y="616" width="150" height="29" rx="6" fill="#FFFFFF" stroke="#C1996D"/>
+<text x="245" y="635.5" font-size="14" fill="#1C3260" font-weight="400" text-anchor="middle">Attendance</text>
+<rect x="325" y="616" width="150" height="29" rx="6" fill="#FFFFFF" stroke="#C1996D"/>
+<text x="400" y="635.5" font-size="14" fill="#1C3260" font-weight="400" text-anchor="middle">Zatca</text>
+<rect x="480" y="616" width="150" height="29" rx="6" fill="#FFFFFF" stroke="#C1996D"/>
+<text x="555" y="635.5" font-size="14" fill="#1C3260" font-weight="400" text-anchor="middle">Settlements</text>
+<path d="M400 441V502" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="720" y="505" width="440" height="68" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="940.0" y="535.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">Ledger posting</text>
+<text x="940.0" y="557.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Double-entry journal</text>
+<rect x="720" y="592" width="390" height="68" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="915.0" y="622.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">Audit recorder</text>
+<text x="915.0" y="644.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Same transaction as the change</text>
+<path d="M650 539H717" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M650 626H717" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="720" y="730" width="440" height="76" rx="10" fill="#1C3260" stroke="#1C3260" stroke-width="1.5"/>
+<text x="940.0" y="774.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">MySQL</text>
+<rect x="150" y="730" width="500" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="400.0" y="764.0" font-size="17" fill="#1C3260" font-weight="600" text-anchor="middle">Queue</text>
+<text x="400.0" y="786.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Monthly runs · PDF emails · notifications</text>
+<path d="M915 660V727" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1135 573V727" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M400 660V727" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="414" y="708" font-size="14" fill="#5B6780" font-weight="400" text-anchor="start">after commit</text>
+</svg>

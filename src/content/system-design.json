@@ -1,0 +1,34 @@
+{
+  "topics": [
+    {
+      "title": "Keeping customers apart",
+      "detail": "Each organization gets its own PostgreSQL schema, chosen by subdomain. Cache, queue and files carry the tenant too, and tests cover the isolation.",
+      "source": "Quality Management System",
+      "href": "/work/quality-management-system"
+    },
+    {
+      "title": "Money that has to balance",
+      "detail": "Attendance feeds payroll and billing from one source. Every approved document posts a double entry in the same transaction as its audit record.",
+      "source": "Manpower Operations ERP",
+      "href": "/work/manpower-erp"
+    },
+    {
+      "title": "Simultaneous changes",
+      "detail": "Critical updates lock the row and check it again before writing. Notifications go to the queue only after the transaction commits.",
+      "source": "Legal Case Management System",
+      "href": "/work/legal-case-management-system"
+    },
+    {
+      "title": "Real-time messaging",
+      "detail": "Private chat over WebSocket events, with typing indicators and online or last-seen status.",
+      "source": "Chat app on GitHub",
+      "href": "https://github.com/M-noor-88/Livewire_V3"
+    },
+    {
+      "title": "Slow work outside the request",
+      "detail": "Stripe donations, image uploads and notifications run as queued jobs behind a layered API: controller, service, repository.",
+      "source": "The Community on GitHub",
+      "href": "https://github.com/M-noor-88/The-Community-"
+    }
+  ]
+}

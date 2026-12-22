@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { GlassButton } from "@/components/ui/glass-button";
+import { buttonClasses } from "@/components/ui/button";
 
 export function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -28,19 +28,19 @@ export function CopyEmailButton({ email }: { email: string }) {
 
   return (
     <>
-      <GlassButton
+      <button
+        type="button"
         onClick={handleCopy}
-        variant="secondary"
-        size="lg"
+        className={`${buttonClasses("secondary")} border-foreground hover:bg-background/40`}
         aria-label={`Copy email address ${email}`}
       >
         {copied ? (
-          <Check className="size-4 text-accent" aria-hidden />
+          <Check className="size-4" aria-hidden />
         ) : (
           <Copy className="size-4" aria-hidden />
         )}
         {copied ? "Copied" : "Copy email"}
-      </GlassButton>
+      </button>
       <span aria-live="polite" className="sr-only">
         {copied ? `${email} copied to clipboard` : ""}
       </span>

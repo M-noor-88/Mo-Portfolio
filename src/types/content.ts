@@ -1,58 +1,32 @@
 /**
  * Shapes of the editable JSON in `src/content`.
- * Keep these in sync with the JSON files — the loader is typed against them.
+ * Keep these in sync with the JSON files; the loader is typed against them.
  */
 
-export type LinkItem = {
-  label: string;
-  href: string;
-  handle: string;
-};
+export type LinkItem = { label: string; href: string };
 
-export type TraceStep = {
-  label: string;
-  detail: string;
-  timing: string;
-};
+export type TitledText = { title: string; detail: string };
 
 export type Profile = {
   name: string;
-  initials: string;
   role: string;
-  discipline: string;
   intro: string;
   summary: string;
   location: string;
+  workMode: string;
   availability: string;
-  experienceLabel: string;
   email: string;
   phone: string;
-  /** Leave empty to hide the résumé button until you add `public/resume.pdf`. */
+  /** Leave empty to hide the CV button until you add a PDF to `public/`. */
   resumeUrl: string;
   links: LinkItem[];
-  suitedFor: { title: string; detail: string }[];
-  principles: { title: string; detail: string }[];
-  trace: {
-    method: string;
-    endpoint: string;
-    note: string;
-    steps: TraceStep[];
-  };
+  principles: TitledText[];
 };
 
-export type SkillGroup = {
-  id: string;
-  title: string;
-  summary: string;
-  /** Marks the group that best describes day-to-day work. */
-  primary?: boolean;
-  items: string[];
-};
+/** A design problem, how it was solved, and the project that shows it. */
+export type DesignTopic = TitledText & { source: string; href: string };
 
-export type ProcessStep = {
-  title: string;
-  detail: string;
-};
+export type SkillGroup = { title: string; items: string[] };
 
 export type ExperienceRole = {
   role: string;
@@ -61,12 +35,6 @@ export type ExperienceRole = {
   location: string;
   summary: string;
   bullets: string[];
-  focus: string[];
-};
-
-export type ExperienceData = {
-  process: ProcessStep[];
-  roles: ExperienceRole[];
 };
 
 export type EducationEntry = {
@@ -75,47 +43,40 @@ export type EducationEntry = {
   period: string;
   location: string;
   summary: string;
-  highlights: string[];
-  focus: string[];
 };
 
-export type EducationData = {
-  entries: EducationEntry[];
+export type ProjectImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
 };
 
-export type ProjectMetric = {
-  value: string;
-  label: string;
-  /** How the number was produced, so the claim stays checkable. */
-  basis: string;
+export type GalleryImage = ProjectImage & {
+  caption: string;
+  /** Spans both gallery columns. */
+  wide?: boolean;
 };
 
-export type ProjectApproach = {
-  title: string;
-  detail: string;
-};
-
-export type ArchitectureLayer = {
-  name: string;
-  detail: string;
-  items: string[];
-};
+export type FlowRow = { name: string; steps: string[] };
 
 export type Project = {
   slug: string;
   title: string;
   kind: string;
   year: string;
-  role: string;
+  repoUrl: string;
+  /** One sentence, used on the home page and as the case-study lead. */
   summary: string;
-  /** Short, factual line used on the index. */
-  scope: string;
-  featured: boolean;
-  stack: string[];
   problem: string;
-  constraints: string[];
-  approach: ProjectApproach[];
-  architecture: ArchitectureLayer[];
-  metrics: ProjectMetric[];
-  outcome: string;
+  delivered: string;
+  role: string;
+  metrics: { value: string; label: string }[];
+  /** Main screenshot. A project without one shows `flow` in its place. */
+  cover?: ProjectImage;
+  flow?: FlowRow[];
+  gallery: GalleryImage[];
+  decisions: TitledText[];
+  architecture: { src: string; alt: string };
+  stack: string[];
 };

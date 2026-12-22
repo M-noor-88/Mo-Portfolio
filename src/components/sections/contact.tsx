@@ -1,104 +1,50 @@
-import { ArrowUpRight, Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { CopyEmailButton } from "@/components/ui/copy-email";
-import { GlassLink } from "@/components/ui/glass-button";
-import { Section, SectionHeading } from "@/components/ui/layout";
+import { ButtonLink } from "@/components/ui/button";
+import { Container } from "@/components/ui/layout";
 import { getProfile } from "@/lib/content";
-
-function LinkIcon({ label }: { label: string }) {
-  const className = "size-3.5";
-  if (label.toLowerCase() === "github") return <GitHubIcon className={className} />;
-  if (label.toLowerCase() === "linkedin") return <LinkedInIcon className={className} />;
-  return <Mail className={className} aria-hidden />;
-}
 
 export function Contact() {
   const profile = getProfile();
 
   return (
-    <Section id="contact" className="border-t border-line">
-      <SectionHeading
-        title="Contact"
-        description={profile.availability}
-      />
+    <section id="contact" className="bg-accent py-16 sm:py-24">
+      <Container>
+        <h2 className="max-w-[20ch] text-4xl leading-[1.08] sm:text-5xl">
+          Hiring, or planning a system like these?
+        </h2>
+        <p className="mt-5 max-w-[50ch] text-lg leading-relaxed">
+          Tell me about the role or the problem. Email is the quickest way to
+          reach me.
+        </p>
 
-      <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-        <div>
-          <p className="text-[clamp(1.4rem,2.6vw,1.9rem)] font-display font-medium leading-[1.35] tracking-[-0.02em]">
-            If you need someone who can own a backend from schema to
-            production, I would like to hear what you are building.
-          </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={`mailto:${profile.email}`}>{profile.email}</ButtonLink>
+          <CopyEmailButton email={profile.email} />
+        </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <GlassLink
-              href={`mailto:${profile.email}`}
-              variant="primary"
-              size="lg"
+        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-lg font-medium">
+          <li>
+            <a
+              href={`tel:${profile.phone.replace(/\s/g, "")}`}
+              className="inline-block py-1.5 underline decoration-1 underline-offset-[5px] hover:decoration-2"
             >
-              <Mail className="size-4" aria-hidden />
-              {profile.email}
-            </GlassLink>
-            <CopyEmailButton email={profile.email} />
-          </div>
-
-          <dl className="mt-10 grid gap-6 border-t border-line pt-5 sm:grid-cols-2">
-            <div>
-              <dt className="data text-muted-foreground">Location</dt>
-              <dd className="mt-1.5 text-sm text-foreground/85">
-                {profile.location}
-              </dd>
-            </div>
-            <div>
-              <dt className="data text-muted-foreground">Phone</dt>
-              <dd className="mt-1.5 text-sm text-foreground/85">
-                <a
-                  href={`tel:${profile.phone.replace(/\s/g, "")}`}
-                  className="transition-colors hover:text-accent"
-                >
-                  {profile.phone}
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <div>
-          <p className="data text-muted-foreground">Professional profiles</p>
-          <ul className="mt-4 border-t border-line">
-            {profile.links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    link.href.startsWith("http")
-                      ? "noreferrer noopener"
-                      : undefined
-                  }
-                  className="group flex items-center justify-between gap-4 border-b border-line py-4 transition-colors hover:text-accent"
-                >
-                  <span className="flex items-center gap-3">
-                    <LinkIcon label={link.label} />
-                    <span className="text-sm font-medium">{link.label}</span>
-                    <span className="font-mono text-[0.6875rem] text-muted-foreground">
-                      {link.handle}
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    className="size-4 text-muted-foreground transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-                    aria-hidden
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-            I reply to every message that includes a real problem to solve — a
-            role, a system, or a specific technical question.
-          </p>
-        </div>
-      </div>
-    </Section>
+              {profile.phone}
+            </a>
+          </li>
+          {profile.links.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-block py-1.5 underline decoration-1 underline-offset-[5px] hover:decoration-2"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
   );
 }

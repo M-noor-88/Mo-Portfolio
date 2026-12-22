@@ -1,39 +1,17 @@
 {
-  "process": [
-    {
-      "title": "Analyse",
-      "detail": "Read the requirement as a business outcome, then turn it into data relationships, API contracts, and failure behaviour."
-    },
-    {
-      "title": "Design",
-      "detail": "Draw the boundaries before writing code: modules, tables, transactions, and what runs inside the request versus on a queue."
-    },
-    {
-      "title": "Build",
-      "detail": "Implement in small, reviewable increments. Thin controllers, explicit services, tests where the logic is expensive to get wrong."
-    },
-    {
-      "title": "Operate",
-      "detail": "Deploy, watch, and diagnose. Root-cause defects rather than patching symptoms, then document what changed and why."
-    }
-  ],
   "roles": [
     {
-      "role": "Full-Stack Engineer",
-      "organization": "Datatime for solutions",
-      "period": "2025-JUL — 2026-NOV",
-      "location": "Riyadh, saudi-Arabia · Remote",
-      "summary": "Part of the team that takes products from requirements analysis through deployment and production release.",
+      "role": "Software Engineer",
+      "organization": "Datatime for Solutions",
+      "period": "Jul 2025 – Dec 2026",
+      "location": "Riyadh, Saudi Arabia (remote)",
+      "summary": "Part of the team that took products from requirements analysis to production release.",
       "bullets": [
-        "Analyzed business requirements and translated them into scalable, maintainable technical solutions — schema, API contract, and module boundaries before implementation.",
-        "Prioritized core business functionality, system stability, and software quality to keep delivery fast without accumulating rework.",
-        "Investigated, diagnosed, and resolved software defects through root-cause analysis and systematic debugging instead of patching symptoms.",
-        "Contributed to system enhancements, feature development, testing, deployment, and post-release maintenance activities.",
-        "Applied engineering best practices: clean code, modular architecture, version control discipline, and documentation that outlives the sprint.",
-        "Applied Spec-Driven Development to structure software delivery around clear requirements, technical specifications, implementation plans, and verifiable acceptance criteria.",
-        "Leveraged AI agents and advanced AI-assisted engineering workflows to accelerate development, automate repetitive tasks, and improve productivity while maintaining engineering standards."
-      ],
-      "focus": ["Laravel", "RESTful API design", "MySQL performance", "schema design","React" , "Authentication & RBAC", "Deployment" , "Mobile App"]
+        "Turned business requirements into database schemas, API contracts and module boundaries before implementation started.",
+        "Built and tested features, deployed them, and maintained them after release.",
+        "Traced defects to their root cause, so the same problem did not come back.",
+        "Worked from written specifications with clear acceptance criteria, using AI agents to speed up repetitive work."
+      ]
     }
   ]
 }

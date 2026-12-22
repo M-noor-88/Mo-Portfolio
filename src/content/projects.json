@@ -1,428 +1,97 @@
 {
   "projects": [
-    
-{
-  "slug": "quality-management-system",
-  "title": "Quality Management System",
-  "kind": "Multi-tenant Enterprise Quality Management Platform",
-  "year": "2026",
-  "role": "Full-Stack Engineer — multi-tenancy, backend architecture, database design, and frontend development",
-  "summary": "A multi-tenant Quality Management System built with Laravel, React, and PostgreSQL, providing organizations with an integrated platform to manage quality processes, compliance, documentation, audits, risks, and operational workflows through configurable modules and dynamic dashboards.",
-  "scope": "Building a scalable multi-tenant platform with isolated tenant data, centralized platform management, configurable quality workflows, dynamic data structures, and interactive reporting across multiple organizations.",
-  "featured": true,
-  "stack": [
-    "Laravel 12",
-    "PHP 8.3",
-    "React 19",
-    "TypeScript",
-    "Inertia.js 2",
-    "PostgreSQL 17",
-    "Schema-per-Tenant Multi-Tenancy",
-    "stancl/tenancy",
-    "Tailwind CSS 4",
-    "Zustand",
-    "React Hook Form",
-    "Zod",
-    "ApexCharts",
-    "React Grid Layout",
-    "Redis",
-    "Database Queues",
-    "Vite",
-    "cPanel"
-  ],
-  "problem": "Organizations managing quality and compliance processes often rely on disconnected tools, spreadsheets, and manual workflows. Building a shared platform for multiple organizations introduces additional architectural challenges: tenant data isolation, independent organizational configurations, flexible data structures, and dashboards that can adapt to different operational requirements. The platform needed to support multiple organizations without compromising data isolation, maintainability, or the ability to extend quality management workflows.",
-  "constraints": [
-    "Multiple organizations must operate on the same application infrastructure while maintaining strict database-level tenant isolation.",
-    "A centralized schema is required for platform-level operations, tenant registration, and shared management data.",
-    "Each tenant requires an isolated PostgreSQL schema with independent organizational data.",
-    "Tenant identification and application routing must work through organization-specific subdomains.",
-    "Quality management modules must support configurable workflows and evolving business requirements without hardcoding every data structure.",
-    "Dynamic fields and reporting components must remain reusable across different modules and tenant configurations.",
-    "The application must support complex interactive interfaces while maintaining predictable frontend state and efficient server communication.",
-    "Deployment must operate within the constraints of a shared hosting environment using scheduled tasks and database-backed queue processing."
-  ],
-  "approach": [
     {
-      "title": "Implemented schema-per-tenant multi-tenancy",
-      "detail": "Designed a multi-tenant architecture using PostgreSQL schema isolation and stancl/tenancy. Each organization operates within its own database schema, while a central schema manages platform-level records and tenant information. Tenant resolution is integrated with subdomain-based routing to ensure requests are executed within the correct organizational context."
+      "slug": "manpower-erp",
+      "title": "Manpower Operations ERP",
+      "kind": "ERP for manpower-supply companies, on web and mobile",
+      "year": "2026",
+      "repoUrl": "https://github.com/M-noor-88/man-power",
+      "summary": "Runs a labour-supply company from client contract to payroll, invoicing and accounting, in Arabic and English.",
+      "problem": "A manpower company has to know who worked where, what each worker earns, what each client owes, and whether the books balance. Those answers were spread across spreadsheets, so nobody could say which contract was actually profitable.",
+      "delivered": "One system where attendance feeds both payroll and client billing, and both post to the same ledger. Profit per contract is now a report. Workers and site supervisors each have their own Flutter app.",
+      "role": "Product owner and architect. I set the requirements, data model, business rules and conventions, then reviewed and tested the work. Claude Code wrote the implementation from my plans.",
+      "metrics": [
+        { "value": "2,200+", "label": "backend test cases in the repository" },
+        { "value": "2", "label": "Flutter apps, for workers and supervisors" },
+        { "value": "2", "label": "languages, with full right-to-left layout" }
+      ],
+      "cover": { "src": "/work/manpower-dashboard.webp", "width": 1600, "height": 1000, "alt": "Manpower ERP dashboard with overdue invoices, active workers and a revenue and cost chart" },
+      "gallery": [
+        { "src": "/work/manpower-payroll.webp", "width": 1600, "height": 1000, "alt": "Payroll run with gross pay, deductions and net pay", "caption": "Payroll run. Totals are checked against every worker line." },
+        { "src": "/work/manpower-profitability.webp", "width": 1600, "height": 1000, "alt": "Profitability report with revenue, cost, net profit and margin", "caption": "Profitability by client, contract and month." },
+        { "src": "/work/manpower-invoice.webp", "width": 1600, "height": 1000, "alt": "Tax invoice with a verification QR code", "caption": "Tax invoice with a ZATCA QR code, created from the billing run." },
+        { "src": "/work/manpower-dashboard-ar.webp", "width": 1600, "height": 1000, "alt": "The same dashboard in Arabic, laid out right to left", "caption": "The same product in Arabic, laid out right to left." },
+        { "src": "/work/manpower-mobile.webp", "width": 1600, "height": 892, "alt": "Four phone screens from the worker app and the supervisor app", "caption": "The worker app shows payslips, leave and documents. The supervisor app records site attendance.", "wide": true }
+      ],
+      "decisions": [
+        { "title": "One record behind every paid and billed day", "detail": "Attendance belongs to a worker's deployment. Payroll and billing count the same days from the same source, each at its own price." },
+        { "title": "Accounting that users never have to see", "detail": "Each approved financial document posts a balanced double entry. Corrections are reversing entries, and a check reconciles payroll, invoices and the ledger to the cent." },
+        { "title": "Status calculated from dates", "detail": "Whether a contract is upcoming, active or ended is worked out on every read, so a stored status can never be wrong." },
+        { "title": "Audit entries that cannot go missing", "detail": "The audit record is saved in the same database transaction as the change. One never exists without the other." }
+      ],
+      "architecture": { "src": "/work/manpower-architecture.svg", "alt": "Web, client portal and mobile apps call Laravel routes, pass access control and reach the domain engines, which write to MySQL with ledger and audit entries" },
+      "stack": ["Laravel 12", "PHP 8.2", "MySQL", "React 19", "TypeScript", "Inertia.js 2", "Tailwind CSS 4", "TanStack Query", "Flutter", "Riverpod"]
     },
     {
-      "title": "Built a modular Quality Management architecture",
-      "detail": "Structured the platform around 12 quality management modules, providing a consistent foundation for organizational workflows, shared application services, authorization, and reusable business logic. The architecture supports extending individual modules without coupling the entire application."
+      "slug": "quality-management-system",
+      "title": "Quality Management System",
+      "kind": "Multi-tenant platform for ISO-certified organizations",
+      "year": "2026",
+      "repoUrl": "https://github.com/M-noor-88/Quality-management",
+      "summary": "Lets each organization build its own quality system in the browser: forms, KPIs, dashboards, findings and evidence.",
+      "problem": "An ISO-certified organization has to prove all year that its system works: activities done on time, numbers backed by evidence, problems fixed and verified. This usually lives in spreadsheets, and every organization measures different things.",
+      "delivered": "A platform where an admin sets up the structure, forms and formulas without code, then runs the full cycle in one place. A consulting firm can follow all its clients from a separate console.",
+      "role": "Full-stack engineer. I worked on the tenancy model, backend architecture, database design and frontend. Built with Claude Code.",
+      "metrics": [
+        { "value": "12", "label": "modules, from forms to audit log" },
+        { "value": "800+", "label": "automated tests, backend and frontend" },
+        { "value": "7", "label": "ISO standards in the default catalog" }
+      ],
+      "cover": { "src": "/work/quality-dashboard.webp", "width": 1600, "height": 1432, "alt": "Company dashboard with KPI trend lines, a gauge and a monthly bar chart" },
+      "gallery": [
+        { "src": "/work/quality-console.webp", "width": 1600, "height": 1000, "alt": "Console listing client organizations with open and overdue findings", "caption": "The consulting firm's console: what needs attention across all clients." },
+        { "src": "/work/quality-finding.webp", "width": 1600, "height": 1000, "alt": "Finding page with details, corrective action, evidence and history", "caption": "A finding, with its corrective action, evidence and history." },
+        { "src": "/work/quality-formulas.webp", "width": 1600, "height": 1000, "alt": "Two calculated fields written as formulas", "caption": "KPIs written as formulas by the organization's admin." },
+        { "src": "/work/quality-structure.webp", "width": 1600, "height": 1000, "alt": "Structure editor with ISO 9001 and ISO 14001 management systems", "caption": "The structure editor: standards, departments, processes and activities." }
+      ],
+      "decisions": [
+        { "title": "A separate database schema for each organization", "detail": "A forgotten filter in a query cannot expose another organization's data. Dedicated tests cover the isolation." },
+        { "title": "A formula engine built for the job", "detail": "Admins write formulas such as IF(actual >= target, 1, 0). The text is parsed and never executed as code, and circular references are rejected on save." },
+        { "title": "No evidence, no closure", "detail": "A finding moves through fixed stages and cannot be closed without proof attached." },
+        { "title": "An audit log that cannot be rewritten", "detail": "A database trigger blocks changes to past entries, including changes made by the application itself." }
+      ],
+      "architecture": { "src": "/work/quality-architecture.svg", "alt": "React pages call a Laravel modular monolith where tenancy and access run first, then the domain modules, over PostgreSQL, Redis and evidence storage" },
+      "stack": ["Laravel 12", "PHP 8.2", "PostgreSQL", "Redis", "React 19", "TypeScript", "Inertia.js 2", "Tailwind CSS 4", "ApexCharts", "Pest", "Vitest"]
     },
     {
-      "title": "Developed dynamic fields and configurable data structures",
-      "detail": "Implemented reusable generated-field capabilities to support configurable data collection across quality management workflows. This approach allows forms and data-entry interfaces to adapt to different operational requirements while reducing duplicated frontend and backend implementations."
-    },
-    {
-      "title": "Created configurable dashboards and interactive charts",
-      "detail": "Integrated ApexCharts and React Grid Layout to support data visualization and flexible dashboard layouts. Designed reusable chart components and reporting interfaces that present operational information through interactive visualizations rather than static reports."
-    },
-    {
-      "title": "Built a modern Full-Stack application",
-      "detail": "Developed the application using Laravel 12, Inertia.js 2, React 19, and TypeScript. Combined Laravel's backend capabilities with reusable React components, structured frontend state management, form validation, and responsive interfaces to deliver an integrated web application."
-    },
-    {
-      "title": "Structured authorization and background processing",
-      "detail": "Integrated role-based access control to manage permissions across organizational workflows. Used database-backed queues and scheduled tasks to support asynchronous processing and recurring operational activities without unnecessarily extending request execution time."
+      "slug": "legal-case-management-system",
+      "title": "Legal Case Management System",
+      "kind": "Practice management for Saudi law firms",
+      "year": "2026",
+      "repoUrl": "https://github.com/M-noor-88/legal-system-management",
+      "summary": "Connects a law firm's cases, hearings, company contracts and invoicing, with a separate portal for its clients.",
+      "problem": "A law firm runs litigation, corporate legal services and fee collection side by side. When each lives in its own files, a missed hearing, an expired contract or an unbilled installment is easy to overlook.",
+      "delivered": "An Arabic system that links the three: a legal request can become a case, and a fee contract leads to installments, tax invoices and receipts. Clients follow their cases and approve contracts in their own portal.",
+      "role": "Business analysis, architecture, scope, review and acceptance. AI tools supported parts of the implementation within those decisions.",
+      "metrics": [
+        { "value": "69", "label": "permissions that firms combine into their own roles" },
+        { "value": "21", "label": "data-integrity rules, run by one command" },
+        { "value": "660+", "label": "frontend tests in the repository" }
+      ],
+      "flow": [
+        { "name": "Litigation", "steps": ["Client", "Case", "Hearings", "Tasks and closure"] },
+        { "name": "Advisory", "steps": ["Company file", "Legal request", "Contract", "Obligations"] },
+        { "name": "Finance", "steps": ["Fee contract", "Installments", "Tax invoice", "Receipt"] }
+      ],
+      "gallery": [],
+      "decisions": [
+        { "title": "A missing permission shows nothing", "detail": "Staff see all records, only their own, or none. If a permission is missing, the query returns no rows." },
+        { "title": "Two people cannot approve the same thing twice", "detail": "Important changes lock the record and check it again before saving. Invoice and case numbers stay unique under simultaneous requests." },
+        { "title": "Internal notes never reach the client portal", "detail": "Clients have separate accounts and login. Internal comments are filtered out in the database query itself." },
+        { "title": "Modules can be sold separately", "detail": "One setting turns the advisory module off across pages, permissions and schedules, so one codebase serves different firms." }
+      ],
+      "architecture": { "src": "/work/legal-architecture.svg", "alt": "The staff app and client portal call separate Laravel routes, pass access control and reach domain services, which write to PostgreSQL and private storage" },
+      "stack": ["Laravel 12", "PHP 8.2", "PostgreSQL", "React 19", "TypeScript", "Inertia.js 2", "Tailwind CSS 4", "mPDF", "Vitest"]
     }
-  ],
-  "architecture": [
-    {
-      "name": "Presentation",
-      "detail": "React 19 and TypeScript interfaces integrated with Laravel through Inertia.js, providing reusable components, dynamic forms, interactive dashboards, and responsive layouts.",
-      "items": [
-        "React 19",
-        "TypeScript",
-        "Inertia.js 2",
-        "Tailwind CSS 4",
-        "React Hook Form",
-        "Zod",
-        "Zustand",
-        "ApexCharts",
-        "React Grid Layout"
-      ]
-    },
-    {
-      "name": "Application",
-      "detail": "Laravel application layer responsible for business workflows, request validation, authorization, tenant-aware operations, and reusable application services.",
-      "items": [
-        "Laravel 12",
-        "Form Requests",
-        "Application Services",
-        "RBAC",
-        "Tenant Resolution",
-        "Scheduled Tasks",
-        "Database Queues"
-      ]
-    },
-    {
-      "name": "Multi-tenancy & data",
-      "detail": "PostgreSQL schema-per-tenant architecture separating organizational data into isolated schemas while maintaining a central schema for platform-level operations.",
-      "items": [
-        "PostgreSQL 17",
-        "Central Schema",
-        "Tenant Schemas",
-        "stancl/tenancy",
-        "Subdomain-based Tenant Resolution",
-        "Tenant Data Isolation"
-      ]
-    },
-    {
-      "name": "Dynamic reporting & infrastructure",
-      "detail": "Reusable dynamic field components, configurable dashboard layouts, interactive charts, and background processing supporting operational reporting and scalable application workflows.",
-      "items": [
-        "Generated Fields",
-        "Configurable Dashboards",
-        "Interactive Charts",
-        "ApexCharts",
-        "React Grid Layout",
-        "Database Queue Workers",
-        "Laravel Scheduler",
-        "Vite"
-      ]
-    }
-  ],
-  "metrics": [
-    {
-      "value": "12",
-      "label": "Quality management modules",
-      "basis": "Implemented as part of the platform's modular quality management architecture."
-    },
-    {
-      "value": "Schema-per-Tenant",
-      "label": "Database isolation strategy",
-      "basis": "Each organization operates within its own PostgreSQL schema, separated from the central platform schema."
-    },
-    {
-      "value": "Central + Tenant",
-      "label": "Multi-tenancy architecture",
-      "basis": "Centralized platform management combined with isolated organizational data and subdomain-based tenant resolution."
-    },
-    {
-      "value": "Dynamic",
-      "label": "Forms and reporting capabilities",
-      "basis": "Reusable generated fields, configurable dashboard layouts, and interactive chart components."
-    }
-  ],
-  "outcome": "Delivered a modular, multi-tenant Quality Management System that brings multiple organizational quality workflows into one platform. The architecture combines PostgreSQL schema-level tenant isolation, centralized platform management, configurable data structures, and interactive reporting with a modern Laravel and React application. The result is a foundation designed to accommodate different organizational requirements while maintaining clear separation of tenant data and reusable application components."
-}
-,
-   {
-  "slug": "manpower-erp",
-  "title": " Manpower Operations ERP",
-  "kind": "Bilingual ERP platform (web + mobile)",
-  "year": "2026",
-  "role": "Full-stack engineer — architecture, backend, and web UI",
-  "summary": "A bilingual, RTL-first ERP that runs a manpower-outsourcing company end to end: contracts, worker deployment, attendance, payroll, client billing, tax invoices, and a hidden double-entry ledger underneath all of it.",
-  "scope": "Domain model, transactional backend, declarative list engine, approval workflow, accounting engine, bilingual web UI, mobile API, and two Flutter apps.",
-  "featured": true,
-  "stack": [
-    "Laravel 12",
-    "PHP 8.2",
-    "MySQL",
-    "Inertia v2",
-    "React 19",
-    "TypeScript",
-    "Tailwind CSS 4",
-    "TanStack Query",
-    "Zod",
-    "Zustand",
-    "Sanctum",
-    "Flutter"
-  ],
-  "problem": "A labor-supply company sells workers to client sites by contract. The same deployed day exists twice in the business: once as revenue at the sale price, and once as cost at the worker's wage. Those numbers were spread across spreadsheets, so nobody could answer which contract was actually profitable, and month-end depended on people remembering which sheet had been approved. The company also works in Arabic first, which most off-the-shelf operations tools treat as a translation setting.",
-  "constraints": [
-    "The sale price and the worker's cost must never meet in the same view; only the profitability report may combine them.",
-    "Every financially material document needs a two-stage approval cycle whose routing an administrator can change without a developer.",
-    "Arabic RTL and English are both first-class — layout, not just strings — and backend messages are localized too.",
-    "Every primary key is a UUID, the database is MySQL, and no time-derived state may be stored.",
-    "Field and worker mobile clients share one API that must be able to force an app update from the server."
-  ],
-  "approach": [
-    {
-      "title": "Modelled the deployed day as the single spine",
-      "detail": "A worker deployment is the one record every billed and paid day hangs off. Attendance days point at a deployment, not at a worker or a contract, which is what lets payroll and billing count the same days from the same source while pricing them independently — including the case where an absent primary and a substitute both get paid but the client is billed once, for the slot."
-    },
-    {
-      "title": "Put every state change behind one transactional manager",
-      "detail": "Each domain owns a manager that re-reads its aggregate with a row lock inside a transaction, re-asserts the business rule while holding it, then writes — numbering, approval state, and audit entry in the same commit. Controllers only translate HTTP; managers never see a request, so the same operation is callable from a job or a console command."
-    },
-    {
-      "title": "Made lists a description, not a screen",
-      "detail": "A list page is one class declaring its query, filters, sorts, statistics, views, and per-column permissions. A registry discovers it by slug and three generic routes serve every page, so a new entity gets a filtered, permission-aware, paginated table without a controller or route of its own — and protected columns return null from the server, not hidden in the browser."
-    },
-    {
-      "title": "Hid double-entry accounting behind the documents",
-      "detail": "Users never see accounts or journals. Every approved financial document posts exactly one balanced entry, corrections are reversing entries rather than edits, and a closed month is locked. Because each journal line carries the contract and worker, per-contract profit is a ledger query instead of a parallel reporting schema."
-    },
-    {
-      "title": "Generated the frontend contract from the backend",
-      "detail": "PHP data objects are transformed into TypeScript at build time, and the mobile API ships a version header that returns 426 when the app is below the server's minimum — so a release can force an upgrade without shipping new client code."
-    }
-  ],
-  "architecture": [
-    {
-      "name": "Surfaces",
-      "detail": "Inertia renders first paint only; all data and writes travel over a JSON API. A separate versioned API serves the mobile clients, and the client portal is a scoped third surface.",
-      "items": ["Inertia first paint", "Session API", "/api/v1 mobile API", "Client portal"]
-    },
-    {
-      "name": "HTTP and declarations",
-      "detail": "Thin controllers, form requests for shape validation, and declarative index definitions for lists.",
-      "items": ["Controllers", "Form requests", "Index resources", "Middleware"]
-    },
-    {
-      "name": "Domain managers",
-      "detail": "Transactional operations that own each aggregate's invariants and locking order.",
-      "items": ["Deployment", "Attendance", "Payroll", "Billing", "Settlements"]
-    },
-    {
-      "name": "Engines",
-      "detail": "Reusable infrastructure that domain code fills in rather than reinvents.",
-      "items": ["Approval state machine", "Ledger posting", "Audit blocks", "Sequences", "Notifications", "PDF"]
-    },
-    {
-      "name": "Data",
-      "detail": "MySQL with UUID keys throughout; derived state lives in SQL scopes, not columns.",
-      "items": ["MySQL", "UUID keys", "Soft deletes where safe", "Queued jobs"]
-    }
-  ],
-  "metrics": [
-    {
-      "value": "2,249",
-      "label": "Backend test cases",
-      "basis": "Counted across 358 Pest files under system/tests, covering the ledger, payroll, billing, approvals, and mobile API."
-    },
-    {
-      "value": "28",
-      "label": "List screens from one engine",
-      "basis": "Index definitions in app/Http/Indexes; each adds filters, permissions, and stats with no controller or route of its own."
-    },
-    {
-      "value": "206",
-      "label": "Permission codes over 45 modules",
-      "basis": "Flat module.action catalog seeded from data files and enforced by a global gate plus route middleware."
-    },
-    {
-      "value": "2 apps / 1 core",
-      "label": "Flutter clients sharing a design and networking core",
-      "basis": "Supervisor and worker apps built on three shared packages; the shared test suite runs green in the release check."
-    }
-  ],
-  "outcome": "The company runs the full chain in one system: a deployment produces attendance, attendance produces both a confidential payroll run and a client billing run, and both post to the same ledger — so per-contract profitability is a report the business can open rather than a spreadsheet someone rebuilds. Approved documents cannot be silently edited, and the Arabic interface is the primary one, not a translated afterthought."
-},
-    {
-  "slug": "legal-case-management-system",
-  "title": " Legal Case Management System",
-  "kind": "Modular Legal Practice Management Platform",
-  "year": "2026",
-  "role": "Full-Stack Engineer — domain modeling, backend architecture, database design, security and RBAC, and Arabic-first frontend development",
-  "summary": "An Arabic-first legal practice platform built with Laravel 12, React 19, Inertia.js, and PostgreSQL for a Saudi law firm. It unifies litigation, advisory work, contracts, obligations, hearings, tasks, documents, with a separate client portal, dynamic role-based permissions, and feature-flagged modules that let the same codebase ship to firms with different purchases.",
-  "scope": "Designing and building the platform end to end: domain model and PostgreSQL schema, transactional business services, dynamic RBAC with row-level scopes, client-portal isolation, Arabic RTL interfaces, scheduled operations and queue processing, and an automated test suite covering business rules, security boundaries, and database invariants.",
-  "featured": true,
-  "stack": [
-    "Laravel 12",
-    "PHP 8.2",
-    "React 19",
-    "TypeScript 5",
-    "Inertia.js 2",
-    "PostgreSQL 15",
-    "Tailwind CSS 4",
-    "Framer Motion",
-    "Lucide React",
-    "Sonner",
-    "mPDF",
-    "Database Queues",
-    "Laravel Scheduler",
-    "cPanel"
-  ],
-  "problem": "A Saudi law firm's work spans litigation, advisory reviews, contracts, recurring obligations, hearings, document handling, and fee collection — but those processes are usually spread across spreadsheets, shared folders, messaging apps, and accounting tools. The firm also needed an Arabic-first RTL experience, a client portal that could never expose internal drafts, legally compliant tax invoicing, and permissions granular enough for lawyers, secretaries, accountants, and managers to see different slices of the same records. The platform had to support all of this without turning every new rule into a controller special case.",
-  "constraints": [
-    "The interface must be Arabic-first and fully RTL, with Gregorian dates and Western digits, while generated PDFs must render Arabic correctly.",
-    "Authorization cannot be role-identity-based: administrators must compose roles from a fixed permission catalog, and each permission must support office-wide or own-records scope.",
-    "Row-level scopes must fail closed in both policies and query builders, so a missing permission returns no rows rather than all rows.",
-    "The client portal requires a separate authentication guard, separate password-reset token storage, and SQL-level filtering of internal comments and attachments.",
-    "Every document number series must be race-safe and continuous per year, with numbering invoked inside the same transaction that inserts the record.",
-    "Some firms buy the advisory module and some do not; switching it off must remove permissions, routes, lookups, and scheduled jobs without creating divergent database schemas."
-  ],
-  "approach": [
-    {
-      "title": "Modeled the legal domain as explicit services and state machines",
-      "detail": "Moved business logic out of controllers into 29 domain services across Cases, Hearings, Tasks, Finance, Advisory, Clients, Auth, and Reporting. Status changes go through backed enums with declared transition tables, transactional row locks, and after-commit domain events, so invalid transitions and partial multi-step writes are rejected at the domain boundary rather than patched in the UI."
-    },
-    {
-      "title": "Built dynamic, permission-based RBAC with row-level scopes",
-      "detail": "Implemented a code-owned catalog of 69 permissions, administrator-managed roles, and an all/own scope stored on the role-permission pivot. Permissions are cached per role and read through one effective-map path, making a warm authorization check cost zero database queries. Policies and model query scopes share the same scoped authorization, and query scopes fail closed when no permission is held."
-    },
-    {
-      "title": "Isolated the client portal at every layer",
-      "detail": "Gave clients a separate authentication guard, a separate password-reset token table, and their own layout and routes. Confidential request comments and attachments are filtered inside SQL rather than after loading, the portal never reads the internal flag from the request, and the office can revoke client sessions and force a password change. File downloads always go through the server after an existence check, and file paths never cross the wire."
-    },
-
-    {
-      "title": "Made modules sellable without forking the codebase",
-      "detail": "Introduced a feature-flag layer that declares which permission groups and lookup groups a module owns. Disabling the advisory module strips its 17 permissions from every role map, returns 404 for its routes, removes its master-data groups, and unregisters its five scheduled commands — while every migration still runs, so re-enabling the module restores history instead of revealing a schema hole."
-    },
-    {
-      "title": "Engineered operations for a constrained cPanel host",
-      "detail": "Spread scheduled work across distinct minutes and enforce the one-command-per-minute rule with an automated schedule test. A single cron entry runs the scheduler, which also drives a short-lived queue worker because Supervisor is unavailable. Events dispatch only after commit, reminders are idempotent through per-record stamps, and retention jobs prune read notifications and old activity without adding indexes to the hot write path."
-    },
-    {
-      "title": "Built an Arabic-first React and Inertia frontend with real performance budgets",
-      "detail": "Delivered 86 Inertia pages and 108 reusable components with a shared list, record, and form kit, strict TypeScript, accessible dialogs, keyboard navigation, and RTL-safe controls. Heavy record tabs use deferred Inertia props, pickers search server-side through scoped endpoints, and query-budget tests pin the number of queries per screen. The notification bell polls adaptively, backs off while idle, and coordinates across tabs through localStorage."
-    },
-    {
-      "title": "Treated data integrity as a tested product surface",
-      "detail": "Encoded 21 cross-table invariants — financial reconciliation, contract-stage derivation, closed-case scheduling rules, lowercase unique e-mails, one active super account, and single-row office settings — and shipped an integrity:check command that detects seeded violations. Alongside them, 1,436 PHPUnit test methods and 664 Vitest cases cover authorization boundaries, transactional rollback, Arabic validation messages, demo seeding, and UI permission gating."
-    }
-  ],
-  "architecture": [
-    {
-      "name": "Presentation",
-      "detail": "React 19 and strict TypeScript delivered through Inertia.js, with an Arabic RTL design system, reusable list/record/form components, deferred tab loading, accessible dialogs, and permission-aware navigation.",
-      "items": [
-        "React 19",
-        "TypeScript 5",
-        "Inertia.js 2",
-        "Tailwind CSS 4",
-        "Vite 7",
-        "Framer Motion",
-        "Sonner",
-        "Lucide React",
-        "Vitest 2",
-        "React Testing Library"
-      ]
-    },
-    {
-      "name": "Application and domain",
-      "detail": "Thin Laravel controllers delegating to domain services, with backed-enum state machines, transactional locks, after-commit events, policies, and a single account-writing service that governs activation, passwords, roles, and session revocation.",
-      "items": [
-        "Laravel 12",
-        "Domain Services",
-        "State Transition Tables",
-        "Laravel Policies",
-        "After-Commit Events",
-        "Queued Jobs",
-        "Form Validation",
-        "Arabic Validation Messages"
-      ]
-    },
-    {
-      "name": "Data and integrity",
-      "detail": "PostgreSQL schema built around UUID primary keys, 65 migrations, 31 backed enums, polymorphic UUID authors, scoped visibility queries, race-safe number allocation, and invariant checks over the financial and advisory chains.",
-      "items": [
-        "PostgreSQL 17",
-        "UUID Primary Keys",
-        "Soft Deletes for Invoices",
-        "21 Data Invariants",
-        "Scoped Query Visibility",
-        "Advisory-Locked Number Series",
-        "Query Budget Tests",
-        "PHPUnit 11"
-      ]
-    },
-    {
-      "name": "Security and access",
-      "detail": "Two authentication guards, 69 code-owned permissions with all/own scopes, named rate limiters, forced password rotation, activity logging, a private secure disk for files, and SQL-level confidentiality for the client portal.",
-      "items": [
-        "Dynamic RBAC",
-        "Row-Level Scopes",
-        "Client Portal Guard",
-        "Separate Reset Brokers",
-        "Named Throttles",
-        "Activity Log",
-        "Private Secure Storage"
-      ]
-    },
-    {
-      "name": "Operations and delivery",
-      "detail": "cPanel-compatible scheduling and queue processing, retention and reminder commands, feature-flagged module registration, full demo datasets, and a public capabilities guide that exposes demo data only when demo accounts still authenticate.",
-      "items": [
-        "Laravel Scheduler",
-        "Database Queue Worker",
-        "Reminder Jobs",
-        "Retention Commands",
-        "Feature Flags",
-        "Demo Seeders",
-        "mPDF Arabic PDFs",
-        "cPanel"
-      ]
-    }
-  ],
-  "metrics": [
-    {
-      "value": "69",
-      "label": "Code-owned permission keys",
-      "basis": "Permissions are declared in a closed catalog and composed into administrator-managed roles with office-wide or own-records scope."
-    },
-    {
-      "value": "0",
-      "label": "Queries for a warm permission check",
-      "basis": "Role permission maps are cached per role and asserted by an automated test to avoid database access once warm."
-    },
-    {
-      "value": "21",
-      "label": "Cross-table data invariants",
-      "basis": "Invariants cover financial reconciliation, contract stage derivation, case and hearing rules, account safety, and office settings, and are checkable through an Artisan command."
-    },
-    {
-      "value": "2,100",
-      "label": "Automated test cases",
-      "basis": "1,436 PHPUnit test methods and 664 Vitest cases counted across the repository."
-    },
-    {
-      "value": "146",
-      "label": "Route declarations across staff and portal surfaces",
-      "basis": "Counted in the staff, portal, and console route files; resource declarations expand into multiple HTTP endpoints."
-    },
-    {
-      "value": "31",
-      "label": "Backed enums governing finite business states",
-      "basis": "Case, hearing, task, contract, invoice, advisory, client, city, and role values are typed in PHP and mirrored in the TypeScript layer."
-    }
-  ],
-  "outcome": "Delivered a production-shaped legal practice platform that brings litigation, advisory work, finance, documents, and client communication into one Arabic-first system. The implementation is distinguished less by page count than by the rules it enforces: permissions that fail closed, portal data that is filtered in SQL, number series that survive concurrent writes, state changes that cannot half-commit, and a test suite that pins authorization, financial reconciliation, and database invariants. The same codebase can ship to firms with different module purchases without forking the schema or the application."
-}
   ]
 }

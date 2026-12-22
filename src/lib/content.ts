@@ -3,12 +3,11 @@ import experienceData from "@/content/experience.json";
 import profileData from "@/content/profile.json";
 import projectsData from "@/content/projects.json";
 import skillsData from "@/content/skills.json";
+import systemDesignData from "@/content/system-design.json";
 import type {
-  EducationData,
+  DesignTopic,
   EducationEntry,
-  ExperienceData,
   ExperienceRole,
-  ProcessStep,
   Profile,
   Project,
   SkillGroup,
@@ -20,11 +19,11 @@ import type {
  * so the data shape can change without touching the UI.
  */
 
-const profile = profileData as Profile;
-const projects = projectsData.projects as Project[];
-const skillGroups = skillsData.groups as SkillGroup[];
-const experience = experienceData as ExperienceData;
-const education = educationData as EducationData;
+const profile: Profile = profileData;
+const projects: Project[] = projectsData.projects;
+const skillGroups: SkillGroup[] = skillsData.groups;
+const roles: ExperienceRole[] = experienceData.roles;
+const education: EducationEntry[] = educationData.entries;
 
 export function getProfile(): Profile {
   return profile;
@@ -34,25 +33,18 @@ export function getProjects(): Project[] {
   return projects;
 }
 
-export function getFeaturedProjects(): Project[] {
-  return projects.filter((project) => project.featured);
-}
-
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export function getAdjacentProjects(slug: string): {
-  previous: Project;
-  next: Project;
-} | null {
+/** The project after this one, wrapping around at the end. */
+export function getNextProject(slug: string): Project {
   const index = projects.findIndex((project) => project.slug === slug);
-  if (index === -1) return null;
+  return projects[(index + 1) % projects.length];
+}
 
-  return {
-    previous: projects[(index - 1 + projects.length) % projects.length],
-    next: projects[(index + 1) % projects.length],
-  };
+export function getDesignTopics(): DesignTopic[] {
+  return systemDesignData.topics;
 }
 
 export function getSkillGroups(): SkillGroup[] {
@@ -60,13 +52,9 @@ export function getSkillGroups(): SkillGroup[] {
 }
 
 export function getExperience(): ExperienceRole[] {
-  return experience.roles;
-}
-
-export function getProcess(): ProcessStep[] {
-  return experience.process;
+  return roles;
 }
 
 export function getEducation(): EducationEntry[] {
-  return education.entries;
+  return education;
 }

@@ -10,68 +10,35 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={cn("mx-auto w-full max-w-[74rem] px-5 sm:px-8", className)}>
+    <div className={cn("mx-auto w-full max-w-[76rem] px-5 sm:px-8", className)}>
       {children}
     </div>
   );
 }
 
-export function Section({
+/** Section with its title in a left column and content on the right. */
+export function SplitSection({
   id,
-  children,
-  className,
-  bordered = true,
-}: {
-  id?: string;
-  children: ReactNode;
-  className?: string;
-  bordered?: boolean;
-}) {
-  return (
-    <section
-      id={id}
-      className={cn(
-        "py-20 sm:py-28",
-        bordered && "border-t border-line",
-        className,
-      )}
-    >
-      <Container>{children}</Container>
-    </section>
-  );
-}
-
-/**
- * Section opening: heading left, context right, hairline underneath.
- * No eyebrow labels — the heading carries the weight.
- */
-export function SectionHeading({
   title,
-  description,
-  action,
-  id,
+  aside,
+  children,
 }: {
+  id: string;
   title: string;
-  description?: string;
-  action?: ReactNode;
-  id?: string;
+  aside?: ReactNode;
+  children: ReactNode;
 }) {
   return (
-    <div className="mb-10 flex flex-col gap-6 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
-      <h2
-        id={id}
-        className="text-[clamp(1.9rem,4vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em]"
-      >
-        {title}
-      </h2>
-      <div className="flex flex-col items-start gap-5 sm:max-w-[34ch] sm:items-end">
-        {description ? (
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-right">
-            {description}
-          </p>
-        ) : null}
-        {action}
-      </div>
-    </div>
+    <section id={id}>
+      <Container>
+        <div className="grid gap-8 border-t border-line py-16 sm:py-20 lg:grid-cols-[17rem_1fr] lg:gap-16">
+          <div>
+            <h2 className="text-3xl">{title}</h2>
+            {aside}
+          </div>
+          <div>{children}</div>
+        </div>
+      </Container>
+    </section>
   );
 }

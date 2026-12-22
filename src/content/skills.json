@@ -1,115 +1,108 @@
 {
   "groups": [
     {
-      "id": "backend",
       "title": "Backend",
-      "summary": "Service design, API contracts, and domain logic in the two stacks I ship with.",
-      "primary": true,
       "items": [
         "Laravel",
-        "Node.js (Express.js)",
         "PHP",
+        "Node.js (Express.js)",
         "RESTful API design",
-        "OOP & MVC",
+        "OOP and MVC",
         "Sanctum authentication",
         "Spatie RBAC",
-        "Livewire",
-        "Laravel Jetstream",
-        "Queue workers & background jobs"
+        "queue workers and background jobs"
       ]
     },
     {
-      "id": "databases",
-      "title": "Databases",
-      "summary": "Schema design first; query plans, indexes, and caching where they earn their place.",
-      "items": [
-        "MySQL — schema design, relationships, indexing, query optimization",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis — caching, queues, rate limiting",
-        "Eloquent & query-builder performance",
-        "Data migrations & backfills"
-      ]
-    },
-    {
-      "id": "architecture",
-      "title": "Architecture",
-      "summary": "Boundaries, layering, and the operational systems around the application.",
+      "title": "System design and architecture",
       "items": [
         "Clean Architecture",
         "3-tier architecture",
-        "Modular architecture",
-        "Scalable system design",
-        "Caching strategies",
-        "Queue workers & scheduled jobs",
-        "Database optimization & indexing",
-        "Idempotency & transaction design"
+        "modular architecture",
+        "multi-tenancy",
+        "scalable system design",
+        "caching strategies",
+        "idempotency and transaction design",
+        "database optimization and indexing"
       ]
     },
     {
-      "id": "frontend",
-      "title": "Frontend",
-      "summary": "Enough of the client to own an integration end to end — not a specialist claim.",
+      "title": "Databases",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "schema design",
+        "query optimization",
+        "Eloquent performance",
+        "data migrations and backfills"
+      ]
+    },
+    {
+      "title": "Frontend and mobile",
       "items": [
         "React",
+        "TypeScript",
+        "JavaScript",
+        "Inertia.js",
         "Tailwind CSS",
         "Livewire",
         "Jetstream",
-        "JavaScript (ES2020+)",
-        "HTML & semantic markup",
-        "Blade templates"
+        "Blade",
+        "semantic HTML",
+        "Flutter"
       ]
     },
     {
-      "id": "devops",
-      "title": "DevOps & Delivery",
-      "summary": "Getting it to a server and keeping it there, with a rollback path.",
+      "title": "DevOps and delivery",
       "items": [
         "Docker",
         "DigitalOcean VPS",
+        "Nginx and PHP-FPM",
         "cPanel",
-        "Git & GitHub workflows",
-        "Nginx & PHP-FPM configuration",
-        "Environment & release management"
+        "Git and GitHub",
+        "environment and release management"
       ]
     },
     {
-      "id": "integrations",
       "title": "Integrations",
-      "summary": "Third-party services treated as unreliable by default.",
       "items": [
+        "Stripe",
         "Firebase Cloud Messaging",
-        "Pusher (realtime events)",
-        "Cloudinary (file uploads & transforms)",
-        "Payment and notification webhooks",
-        "Email & SMS providers"
+        "Pusher",
+        "Cloudinary",
+        "payment and notification webhooks",
+        "email and SMS providers"
       ]
     },
     {
-      "id": "ai",
-      "title": "AI-Assisted Engineering",
-      "summary": "Agents used deliberately: scoped tasks, reviewed diffs, tests as the safety net.",
-      "primary": true,
+      "title": "AI-assisted engineering",
       "items": [
-        "AI agents — Claude Code, Gemini, ChatGPT",
-        "Prompt engineering for code tasks",
-        "AI-assisted debugging",
-        "AI-assisted code review",
-        "Refactoring with guarded diffs",
-        "Test-first validation of generated code"
+        "Claude Code, Gemini and ChatGPT",
+        "prompt engineering",
+        "spec-driven development",
+        "AI-assisted debugging and code review",
+        "refactoring with guarded diffs",
+        "test-first validation of generated code"
       ]
     },
     {
-      "id": "practices",
       "title": "Practices",
-      "summary": "How the work is run, not just written.",
       "items": [
-        "Agile / Scrum delivery",
-        "Clean code & code review",
-        "Root-cause debugging",
-        "Requirements analysis",
-        "Technical documentation",
-        "Git-based collaboration"
+        "Agile and Scrum",
+        "clean code and code review",
+        "root-cause debugging",
+        "requirements analysis",
+        "technical documentation"
+      ]
+    },
+    {
+      "title": "Also used in projects",
+      "items": [
+        "Java (Spring Boot, Spring Cloud)",
+        "Python (FastAPI)",
+        "Arabic text classification on Hugging Face"
       ]
     }
   ]

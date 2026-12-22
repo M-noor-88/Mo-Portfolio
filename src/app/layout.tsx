@@ -1,15 +1,10 @@
-import { Archivo, Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Geist } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import { getProfile } from "@/lib/content";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -20,25 +15,20 @@ const archivo = Archivo({
 });
 
 const profile = getProfile();
+const title = `${profile.name}, ${profile.role}`;
 
 export const metadata: Metadata = {
+  // Vercel fills this in by itself. On any other host, set SITE_URL at build time.
+  metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
   title: {
-    default: `${profile.name} — ${profile.role}`,
-    template: `%s — ${profile.name}`,
+    default: title,
+    template: `%s | ${profile.name}`,
   },
-  description: profile.summary.slice(0, 155),
-  keywords: [
-    "Backend Engineer",
-    "Laravel Developer",
-    "Node.js Developer",
-    "API Engineer",
-    "PHP",
-    "MySQL",
-  ],
+  description: profile.intro,
   authors: [{ name: profile.name }],
   openGraph: {
     type: "website",
-    title: `${profile.name} — ${profile.role}`,
+    title,
     description: profile.intro,
     siteName: profile.name,
   },
@@ -48,20 +38,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0c0f",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${geistSans.variable} ${archivo.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
         >
           Skip to content
         </a>

@@ -1,95 +1,40 @@
 {
   "name": "Mohammed Takaleh",
-  "initials": "MT",
   "role": "Software Engineer",
-  "discipline": "Laravel · Node.js · API architecture · Frontend ",
-  "intro": "Results-driven software Engineer with an excellent understanding of advanced backend engineering concepts, scalable architecture, and high-performance application design.",
-  "summary": "Full-Stack engineer with a strong grasp of advanced backend concepts, scalable architecture, and high-performance application design. Proficient in Laravel, RESTful APIs, and MySQL, with working depth in Node.js (Express.js) and MongoDB. Comfortable adapting to any backend framework a project needs. Experienced in 3-tier architecture, MVC, authentication, DevOps deployment, and system optimization. I care about clean, maintainable code and measurable business value, delivered in Agile/Scrum teams.",
-  "location": "Damascus, Syria · Remote-friendly",
-  "availability": "Open to Full-Stack engineering roles",
-  "experienceLabel": "1+ years shipping production software",
+  "intro": "I design and build business systems, from the first requirement to production.",
+  "summary": "I work out the architecture, data model and rules first, then build with the stack that fits. When a project needs a stack I have not used, I learn it.",
+  "location": "Damascus, Syria",
+  "workMode": "Available remotely",
+  "availability": "Open to software engineering roles",
   "email": "mtakaleh@gmail.com",
   "phone": "+963 957937866",
-  "resumeUrl": "",
+  "resumeUrl": "/Mohammed-Takaleh-CV.pdf",
   "links": [
     {
       "label": "LinkedIn",
-      "href": "https://www.linkedin.com/in/mohammed-noor-takaleh",
-      "handle": "/in/mohammed-noor-takaleh"
+      "href": "https://www.linkedin.com/in/mohammed-noor-takaleh"
     },
     {
       "label": "GitHub",
-      "href": "https://github.com/M-noor-88",
-      "handle": "@M-noor-88"
+      "href": "https://github.com/M-noor-88"
     },
     {
-      "label": "Email",
-      "href": "mailto:mtakaleh@gmail.com",
-      "handle": "mtakaleh@gmail.com"
-    }
-  ],
-  "suitedFor": [
-    {
-      "title": "Backend Engineer",
-      "detail": "Laravel or Node.js services, domain modelling, API contracts, and the database work underneath them."
-    },
-    {
-      "title": "Full-Stack Software Engineer",
-      "detail": "End-to-end web application development, from responsive frontend interfaces and reusable components to scalable backend architecture, RESTful APIs, database design, authentication, and Flutter mobile apps ."
-    },
-    {
-      "title": "Product-minded Developer",
-      "detail": "Requirements analysis, delivery in small increments, and post-release ownership of what was shipped."
+      "label": "Hugging Face",
+      "href": "https://huggingface.co/Noor22Tak"
     }
   ],
   "principles": [
     {
       "title": "Correct before clever",
-      "detail": "Transactions, constraints, and idempotency come before micro-optimizations. The database is part of the design, not a detail."
-    },
-    {
-      "title": "Architecture you can point at",
-      "detail": "Three-tier boundaries, explicit module ownership, and thin controllers. If a boundary is unclear on a diagram, it is unclear in the code."
+      "detail": "Transactions, constraints and safe retries come first. The database is part of the design."
     },
     {
       "title": "Measure, then optimize",
-      "detail": "Indexes, caching, and queue workers are applied against a slow query or a real bottleneck — never as decoration."
+      "detail": "Indexes, caching and queues go where there is a slow query or a real bottleneck."
     },
     {
-      "title": "AI as leverage, not authorship",
-      "detail": "Agents speed up implementation and review. Every generated change is read, tested, and owned before it reaches production."
+      "title": "AI speeds up the work, I own the result",
+      "detail": "I use coding agents for implementation and review. I read and test every change before it reaches production."
     }
-  ],
-  "trace": {
-    "method": "POST",
-    "endpoint": "/api/v1/orders",
-    "note": "The request path I design for: authenticated early, validated once, written transactionally, and expensive work pushed off the request.",
-    "steps": [
-      {
-        "label": "Route",
-        "detail": "Versioned REST route, form request validation",
-        "timing": "2 ms"
-      },
-      {
-        "label": "Auth",
-        "detail": "Sanctum token → policies → RBAC ability check",
-        "timing": "6 ms"
-      },
-      {
-        "label": "Service",
-        "detail": "Domain service, idempotency key, transaction boundary",
-        "timing": "14 ms"
-      },
-      {
-        "label": "Data",
-        "detail": "MySQL write with row locks, Redis invalidation",
-        "timing": "38 ms"
-      },
-      {
-        "label": "Queue",
-        "detail": "Invoice, stock sync, notifications dispatched",
-        "timing": "async"
-      }
-    ]
-  }
+  ]
 }

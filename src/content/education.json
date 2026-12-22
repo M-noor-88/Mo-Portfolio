@@ -1,17 +1,11 @@
 {
   "entries": [
     {
-      "degree": "B.Sc. in Information Technology - Software Engineer",
+      "degree": "B.Sc. in Information Technology, Software Engineering",
       "institution": "Damascus University",
-      "period": "2019 — 2025",
+      "period": "2019 – 2025",
       "location": "Damascus, Syria",
-      "summary": "Studied the foundations behind the systems I build today: data modelling, algorithms, software engineering process, and the network layer applications run on.",
-      "highlights": [
-        "Focused on databases and software engineering, with coursework in algorithms, data structures, and operating systems.",
-        "Built a graduation project end to end — requirements, schema design, backend implementation, and deployment.",
-        "Studied computer networks and distributed systems, which shaped how I reason about latency, retries, and failure handling."
-      ],
-      "focus": ["Databases", "Algorithms & data structures", "Software engineering", "Computer networks"]
+      "summary": "Focused on databases, algorithms, networks and software engineering. My graduation project covered requirements, schema design, backend implementation and deployment."
     }
   ]
 }
